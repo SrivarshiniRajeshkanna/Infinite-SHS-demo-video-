@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Think Infinite Agents – Project Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #ffffff;
+      --surface:  #f7f8fa;
+      --border:   #e4e6eb;
+      --accent:   #1a1a2e;
+      --accent2:  #4f46e5;
+      --text:     #111827;
+      --muted:    #6b7280;
+      --light:    #f0f0f5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      width: 100%;
+      background: var(--accent);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .topbar-text {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ── Hero header ── */
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .team-name span {
+      color: var(--accent2);
+    }
+
+    .divider-line {
+      width: 64px;
+      height: 3px;
+      background: var(--accent2);
+      margin: 24px auto;
+      border-radius: 2px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Main content ── */
+    main {
+      width: 100%;
+      max-width: 1080px;
+      padding: 56px 32px;
+      flex: 1;
+    }
+
+    /* ── Video ── */
+    .video-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: var(--accent);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.13), 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .video-container iframe,
+    .video-container video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #f3f4f6;
+    }
+
+    .play-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-icon svg { margin-left: 4px; }
+
+    .video-placeholder p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 320px;
+      text-align: center;
+    }
+
+    /* ── Team section ── */
+    .team-section {
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .team-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .team-grid {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 36px;
+      min-width: 200px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .member:hover {
+      box-shadow: 0 6px 24px rgba(79,70,229,0.1);
+      transform: translateY(-2px);
+    }
+
+    .member-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 14px;
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* ── Footer ── */
+    footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 40px 16px; }
+      .team-grid { flex-direction: column; align-items: center; }
+      .member { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <span class="topbar-text">Project Showcase &nbsp;·&nbsp; 2025</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1 class="team-name">Think <span>Infinite</span> Agents</h1>
+    <div class="divider-line"></div>
+    <p class="subtitle">Project Demo Presentation</p>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Video -->
+    <p class="video-label">▶ &nbsp; Demo Video</p>
+    <div class="video-container">
+          <video controls>
+            <source src="C:\Users\sri varshini.R\Downloads\self-healing-framework\self-healing-framework\Demo video\Self-healing-selenium (online-video-cutter.com).mp4" type="video/mp4" />
+          </video>
+
+     <video controls>
+  <source src="Self-healing-selenium (online-video-cutter.com).mp4" type="video/mp4" />
+</video>
+
+    </div>
+
+    <!-- Team -->
+    <section class="team-section">
+      <p class="team-section-title">Our Team</p>
+      <div class="team-grid">
+        <div class="member">
+          <div class="member-avatar">S</div>
+          <p class="member-name">Sri Varshini R</p>
+        </div>
+        <div class="member">
+          <div class="member-avatar">A</div>
+          <p class="member-name">Arthi K</p>
+        </div>
+        <div class="member">
+          <div class="member-avatar">K</div>
+          <p class="member-name">Karthika Devi S</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Think Infinite Agents</strong> &nbsp;·&nbsp; Project Demo</p>
+  </footer>
+
+</body>
+</html>
